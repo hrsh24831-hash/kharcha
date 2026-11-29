@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Uploads and temporary test pages
+uploads/
+public/
+public/test-upload.html
+
+# Logs
+*.log

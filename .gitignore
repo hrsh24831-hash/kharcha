@@ -1,0 +1,22 @@
+# Dependency directories
+node_modules/
+
+# Environment and sensitive keys
+.env
+.env.*
+!.env.example
+
+# Uploads and temporary test pages
+uploads/
+backend/uploads/
+backend/public/
+public/test-upload.html
+backend/public/test-upload.html
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
