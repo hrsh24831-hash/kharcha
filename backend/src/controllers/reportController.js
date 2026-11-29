@@ -4,44 +4,29 @@ import {
   fetchMonthly,
   fetchTopSpenders
 } from '../services/reportService.js';
+import { asyncHandler } from '../utils/errors.js';
 
 const reportController = {
 
-  summary: async function (req, res) {
-    try {
-      const data = await fetchSummary(req.user, req.query);
-      res.status(200).json({ data });
-    } catch (error) {
-      res.status(500).json({ message: error.message });
-    }
-  },
+  summary: asyncHandler(async function (req, res) {
+    const data = await fetchSummary(req.user, req.query);
+    res.status(200).json({ success: true, data });
+  }),
 
-  byCategory: async function (req, res) {
-    try {
-      const data = await fetchByCategory(req.user, req.query);
-      res.status(200).json({ data });
-    } catch (error) {
-      res.status(500).json({ message: error.message });
-    }
-  },
+  byCategory: asyncHandler(async function (req, res) {
+    const data = await fetchByCategory(req.user, req.query);
+    res.status(200).json({ success: true, data });
+  }),
 
-  monthly: async function (req, res) {
-    try {
-      const data = await fetchMonthly(req.user, req.query);
-      res.status(200).json({ data });
-    } catch (error) {
-      res.status(500).json({ message: error.message });
-    }
-  },
+  monthly: asyncHandler(async function (req, res) {
+    const data = await fetchMonthly(req.user, req.query);
+    res.status(200).json({ success: true, data });
+  }),
 
-  topSpenders: async function (req, res) {
-    try {
-      const data = await fetchTopSpenders(req.user, req.query);
-      res.status(200).json({ data });
-    } catch (error) {
-      res.status(500).json({ message: error.message });
-    }
-  }
+  topSpenders: asyncHandler(async function (req, res) {
+    const data = await fetchTopSpenders(req.user, req.query);
+    res.status(200).json({ success: true, data });
+  })
 
 };
 

@@ -4,6 +4,7 @@ import {
   processExpenseDecision
 } from '../repositories/approvalRepository.js';
 import { paiseToRupees } from '../utils/money.js';
+import { AppError } from '../utils/errors.js';
 
 function formatExpense(expense) {
   if (!expense) return null;
@@ -22,30 +23,22 @@ async function approveExpense(expenseId, managerId, comment) {
   const expense = await findExpenseWithManager(expenseId);
 
   if (!expense) {
-    const error = new Error('Expense not found');
-    error.statusCode = 404;
-    throw error;
+    throw new AppError('Expense not found', 404);
   }
 
   // Rule 1: A manager cannot approve their own expense
   if (expense.user_id === managerId) {
-    const error = new Error('Access denied: You cannot approve your own expense');
-    error.statusCode = 403;
-    throw error;
+    throw new AppError('Access denied: You cannot approve your own expense', 403);
   }
 
   // Rule 2: Only the direct manager of this employee can approve
   if (expense.manager_id !== managerId) {
-    const error = new Error('Access denied: You are not the assigned manager for this employee');
-    error.statusCode = 403;
-    throw error;
+    throw new AppError('Access denied: You are not the assigned manager for this employee', 403);
   }
 
   // Rule 3: Only PENDING expenses can be acted upon
   if (expense.status !== 'PENDING') {
-    const error = new Error(`Cannot approve an expense that is already ${expense.status}`);
-    error.statusCode = 400;
-    throw error;
+    throw new AppError(`Cannot approve an expense that is already ${expense.status}`, 400);
   }
 
   const reviewComment = comment || 'Approved';
@@ -57,37 +50,22 @@ async function rejectExpense(expenseId, managerId, comment) {
   const expense = await findExpenseWithManager(expenseId);
 
   if (!expense) {
-    const error = new Error('Expense not found');
-    error.statusCode = 404;
-    throw error;
+    throw new AppError('Expense not found', 404);
   }
 
   // Rule 1: Cannot reject own expense
   if (expense.user_id === managerId) {
-    const error = new Error('Access denied: You cannot reject your own expense');
-    error.statusCode = 403;
-    throw error;
+    throw new AppError('Access denied: You cannot reject your own expense', 403);
   }
 
   // Rule 2: Only direct manager can reject
   if (expense.manager_id !== managerId) {
-    const error = new Error('Access denied: You are not the assigned manager for this employee');
-    error.statusCode = 403;
-    throw error;
+    throw new AppError('Access denied: You are not the assigned manager for this employee', 403);
   }
 
-  // Rule 3: Reject MUST have a comment
-  if (!comment || comment.trim() === '') {
-    const error = new Error('A rejection reason/comment is required');
-    error.statusCode = 400;
-    throw error;
-  }
-
-  // Rule 4: Must be PENDING
+  // Rule 3: Must be PENDING
   if (expense.status !== 'PENDING') {
-    const error = new Error(`Cannot reject an expense that is already ${expense.status}`);
-    error.statusCode = 400;
-    throw error;
+    throw new AppError(`Cannot reject an expense that is already ${expense.status}`, 400);
   }
 
   const updated = await processExpenseDecision(expenseId, managerId, 'REJECTED', comment.trim());

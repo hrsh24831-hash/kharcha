@@ -2,20 +2,21 @@ import express from 'express';
 import approvalController from '../controllers/approvalController.js';
 import { verifyToken } from '../middleware/authMiddleware.js';
 import { allowRoles } from '../middleware/roleMiddleware.js';
+import { validate } from '../middleware/validate.js';
+import { approveSchema, rejectSchema, idParamSchema } from '../validators/schemas.js';
 
 const router = express.Router();
 
-// Only authenticated users with MANAGER or ADMIN role can access these routes
 router.use(verifyToken);
 router.use(allowRoles('MANAGER', 'ADMIN'));
 
-// GET /approvals/pending - List all pending expenses from manager's team
+// GET /approvals/pending
 router.get('/pending', approvalController.listPending);
 
-// PATCH /approvals/:id/approve - Approve an expense
-router.patch('/:id/approve', approvalController.approve);
+// PATCH /approvals/:id/approve
+router.patch('/:id/approve', validate(idParamSchema, 'params'), validate(approveSchema, 'body'), approvalController.approve);
 
-// PATCH /approvals/:id/reject - Reject an expense
-router.patch('/:id/reject', approvalController.reject);
+// PATCH /approvals/:id/reject
+router.patch('/:id/reject', validate(idParamSchema, 'params'), validate(rejectSchema, 'body'), approvalController.reject);
 
 export default router;

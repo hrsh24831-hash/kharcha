@@ -8,6 +8,7 @@ import {
   deleteExpense
 } from '../repositories/expenseRepository.js';
 import { rupeesToPaise, paiseToRupees } from '../utils/money.js';
+import { AppError } from '../utils/errors.js';
 
 function formatExpense(expense) {
   if (!expense) return null;
@@ -18,13 +19,7 @@ function formatExpense(expense) {
 }
 
 async function addExpense(userId, idempotencyKey, { categoryId, amount, description }) {
-  if (!categoryId || !amount) {
-    const error = new Error('Category and amount are required');
-    error.statusCode = 400;
-    throw error;
-  }
-
-  // 1. First check if this user already submitted with this idempotency key
+  // 1. Check if this user already submitted with this idempotency key
   const existing = await findExpenseByIdempotencyKey(userId, idempotencyKey);
   if (existing) {
     return {
@@ -61,23 +56,19 @@ async function getExpenseById(id, user) {
   const expense = await findExpenseById(id);
 
   if (!expense) {
-    const error = new Error('Expense not found');
-    error.statusCode = 404;
-    throw error;
+    throw new AppError('Expense not found', 404);
   }
 
   if (user.role === 'EMPLOYEE' && expense.user_id !== user.userId) {
-    const error = new Error('Access denied: You do not own this expense');
-    error.statusCode = 403;
-    throw error;
+    throw new AppError('Access denied: You do not own this expense', 403);
   }
 
   return formatExpense(expense);
 }
 
 async function getAllExpenses(user, queryParams) {
-  const page = parseInt(queryParams.page, 10) || 1;
-  const limit = parseInt(queryParams.limit, 10) || 10;
+  const page = queryParams.page || 1;
+  const limit = queryParams.limit || 10;
   const offset = (page - 1) * limit;
 
   const filters = {
@@ -111,21 +102,15 @@ async function modifyExpense(id, user, { categoryId, amount, description }) {
   const existing = await findExpenseById(id);
 
   if (!existing) {
-    const error = new Error('Expense not found');
-    error.statusCode = 404;
-    throw error;
+    throw new AppError('Expense not found', 404);
   }
 
   if (existing.user_id !== user.userId) {
-    const error = new Error('Access denied: You can only edit your own expenses');
-    error.statusCode = 403;
-    throw error;
+    throw new AppError('Access denied: You can only edit your own expenses', 403);
   }
 
   if (existing.status !== 'PENDING') {
-    const error = new Error(`Cannot edit expense with status: ${existing.status}`);
-    error.statusCode = 400;
-    throw error;
+    throw new AppError(`Cannot edit expense with status: ${existing.status}`, 400);
   }
 
   const amountPaise = amount ? rupeesToPaise(amount) : existing.amount_paise;
@@ -140,21 +125,15 @@ async function removeExpense(id, user) {
   const existing = await findExpenseById(id);
 
   if (!existing) {
-    const error = new Error('Expense not found');
-    error.statusCode = 404;
-    throw error;
+    throw new AppError('Expense not found', 404);
   }
 
   if (existing.user_id !== user.userId) {
-    const error = new Error('Access denied: You can only delete your own expenses');
-    error.statusCode = 403;
-    throw error;
+    throw new AppError('Access denied: You can only delete your own expenses', 403);
   }
 
   if (existing.status !== 'PENDING') {
-    const error = new Error(`Cannot delete expense with status: ${existing.status}`);
-    error.statusCode = 400;
-    throw error;
+    throw new AppError(`Cannot delete expense with status: ${existing.status}`, 400);
   }
 
   await deleteExpense(id);
