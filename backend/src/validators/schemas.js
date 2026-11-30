@@ -49,6 +49,11 @@ const idParamSchema = z.object({
   id: z.coerce.number({ required_error: 'ID is required' }).int().positive('ID must be a positive integer')
 });
 
+const adminUpdateUserSchema = z.object({
+  role: z.enum(['EMPLOYEE', 'MANAGER', 'ADMIN']).optional(),
+  managerId: z.number().int().positive('Manager ID must be a positive integer').nullable().optional()
+});
+
 export {
   registerSchema,
   loginSchema,
@@ -57,5 +62,6 @@ export {
   approveSchema,
   rejectSchema,
   dateFilterSchema,
-  idParamSchema
+  idParamSchema,
+  adminUpdateUserSchema
 };

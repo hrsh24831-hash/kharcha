@@ -18,8 +18,13 @@ function validate(schema, target = 'body') {
       });
     }
 
-    // Replace req[target] with the cleaned, trimmed, lowercased data
-    req[target] = result.data;
+    if (target === 'body') {
+      req.body = result.data;
+    } else {
+      Object.keys(result.data).forEach(function (key) {
+        req[target][key] = result.data[key];
+      });
+    }
     next();
   };
 }

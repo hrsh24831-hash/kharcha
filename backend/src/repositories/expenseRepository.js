@@ -26,7 +26,7 @@ async function createExpense(userId, categoryId, amountPaise, description, idemp
 
 async function findExpenseById(id) {
   const result = await pool.query(
-    `SELECT e.*, c.name AS category_name, u.name AS user_name, u.email AS user_email
+    `SELECT e.*, c.name AS category_name, u.name AS user_name, u.email AS user_email, u.manager_id AS employee_manager_id
      FROM expenses e
      JOIN categories c ON e.category_id = c.id
      JOIN users u ON e.user_id = u.id
@@ -75,6 +75,10 @@ async function listExpenses({ userId, role, status, categoryId, fromDate, toDate
     query += ` AND e.user_id = $${paramIndex}`;
     params.push(userId);
     paramIndex++;
+  } else if (role === 'MANAGER') {
+    query += ` AND (e.user_id = $${paramIndex} OR u.manager_id = $${paramIndex})`;
+    params.push(userId);
+    paramIndex++;
   }
 
   if (status) {
@@ -109,12 +113,20 @@ async function listExpenses({ userId, role, status, categoryId, fromDate, toDate
 }
 
 async function countExpenses({ userId, role, status, categoryId, fromDate, toDate }) {
-  let query = `SELECT COUNT(*) FROM expenses e WHERE 1=1`;
+  let query = `SELECT COUNT(*) FROM expenses e JOIN users u ON e.user_id = u.id WHERE 1=1`;
   const params = [];
   let paramIndex = 1;
 
   if (role === 'EMPLOYEE') {
     query += ` AND e.user_id = $${paramIndex}`;
+    params.push(userId);
+    paramIndex++;
+  } else if (role === 'MANAGER') {
+    query += ` AND (e.user_id = $${paramIndex} OR u.manager_id = $${paramIndex})`;
+    params.push(userId);
+    paramIndex++;
+  } else if (role === 'MANAGER') {
+    query += ` AND (e.user_id = $${paramIndex} OR u.manager_id = $${paramIndex})`;
     params.push(userId);
     paramIndex++;
   }

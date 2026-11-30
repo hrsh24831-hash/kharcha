@@ -1,0 +1,280 @@
+/* Reset default browser spacing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base page font, colors, and white background */
+body {
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 14px;
+  color: #222222;
+  background-color: #ffffff;
+  line-height: 1.5;
+}
+
+/* Plain blue links */
+a {
+  color: #1a56db;
+  text-decoration: underline;
+}
+
+/* Centered 1000px container for all page content */
+.main-content {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* Page headings */
+.page h2 {
+  font-size: 20px;
+  margin-bottom: 14px;
+  color: #111111;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.page-header h2 {
+  margin-bottom: 0;
+}
+
+/* Top navigation bar with 1px bottom border */
+.navbar {
+  border-bottom: 1px solid #cccccc;
+  background-color: #ffffff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand a {
+  font-size: 18px;
+  font-weight: bold;
+  color: #111111;
+  text-decoration: none;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 18px;
+}
+
+.navbar-links a {
+  color: #333333;
+  text-decoration: none;
+}
+
+.navbar-links a.active {
+  font-weight: bold;
+  text-decoration: underline;
+  color: #1a56db;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #444444;
+}
+
+/* Flat buttons with small 2px radius */
+.btn {
+  display: inline-block;
+  padding: 7px 14px;
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 14px;
+  border-radius: 2px;
+  border: 1px solid #1a56db;
+  background-color: #1a56db;
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: #1444b0;
+  border-color: #1444b0;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Secondary flat button (Clear, Logout, Pagination) */
+.btn-secondary {
+  background-color: #eeeeee;
+  color: #222222;
+  border: 1px solid #bbbbbb;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #dddddd;
+  border-color: #999999;
+}
+
+/* Simple form layout: label above full-width input */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 14px;
+  color: #222222;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 7px 9px;
+  font-family: Arial, Verdana, sans-serif;
+  font-size: 14px;
+  border: 1px solid #bbbbbb;
+  border-radius: 2px;
+  background-color: #ffffff;
+  color: #222222;
+}
+
+/* Filter bar: single row of inputs and buttons */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dddddd;
+}
+
+.filters .form-group {
+  margin-bottom: 0;
+  min-width: 140px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* Table with full 1px grey borders and alternating row colors */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #cccccc;
+}
+
+th,
+td {
+  border: 1px solid #cccccc;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background-color: #eeeeee;
+  font-weight: bold;
+  color: #111111;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Plain bold colored text for expense status */
+.status-pending {
+  color: #d97706;
+  font-weight: bold;
+}
+
+.status-approved {
+  color: #15803d;
+  font-weight: bold;
+}
+
+.status-rejected {
+  color: #b91c1c;
+  font-weight: bold;
+}
+
+/* Plain underlined link inside table */
+.link-action {
+  color: #1a56db;
+  text-decoration: underline;
+}
+
+/* Pagination controls */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+/* Plain error and status messages */
+.error-text {
+  color: #b91c1c;
+  margin-bottom: 12px;
+}
+
+.success-text {
+  color: #15803d;
+  margin-bottom: 12px;
+}
+
+.loading {
+  padding: 20px 0;
+  color: #555555;
+}
+
+/* Simple stacking on mobile screens */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters .form-group {
+    width: 100%;
+  }
+}

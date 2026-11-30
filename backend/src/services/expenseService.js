@@ -63,6 +63,10 @@ async function getExpenseById(id, user) {
     throw new AppError('Access denied: You do not own this expense', 403);
   }
 
+  if (user.role === 'MANAGER' && expense.user_id !== user.userId && expense.employee_manager_id !== user.userId) {
+    throw new AppError('Access denied: You can only view your own or your team expenses', 403);
+  }
+
   return formatExpense(expense);
 }
 

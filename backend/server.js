@@ -8,6 +8,8 @@ import authRoutes from './src/routes/authRoutes.js';
 import expenseRoutes from './src/routes/expenseRoutes.js';
 import approvalRoutes from './src/routes/approvalRoutes.js';
 import reportRoutes from './src/routes/reportRoutes.js';
+import categoryRoutes from './src/routes/categoryRoutes.js';
+import adminRoutes from './src/routes/adminRoutes.js';
 import testRoutes from './src/routes/testRoutes.js';
 import { notFoundHandler, errorHandler } from './src/middleware/errorHandler.js';
 
@@ -35,6 +37,8 @@ app.use('/auth', authRoutes);
 app.use('/expenses', expenseRoutes);
 app.use('/approvals', approvalRoutes);
 app.use('/reports', reportRoutes);
+app.use('/categories', categoryRoutes);
+app.use('/admin', adminRoutes);
 app.use('/test', testRoutes);
 
 // 6. 404 Not Found Handler (runs when no route matched)
