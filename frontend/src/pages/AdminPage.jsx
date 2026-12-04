@@ -81,11 +81,11 @@ function AdminPage() {
   });
 
   if (loading) {
-    return <div className="loading">Loading users...</div>;
+    return <div className="loading-state">Loading users...</div>;
   }
 
   return (
-    <div className="page">
+    <div className="panel">
       <h2>Admin - User Management</h2>
 
       {error && <div className="alert alert-error">{error}</div>}
@@ -113,9 +113,9 @@ function AdminPage() {
                   <td>{u.email}</td>
                   <td>
                     <select
+                      className="table-select"
                       value={edit.role}
                       onChange={function (e) { handleFieldChange(u.id, 'role', e.target.value); }}
-                      style={{ padding: '6px 8px', fontSize: '13px', borderRadius: '4px', border: '1px solid #d1d5db' }}
                     >
                       <option value="EMPLOYEE">EMPLOYEE</option>
                       <option value="MANAGER">MANAGER</option>
@@ -124,9 +124,9 @@ function AdminPage() {
                   </td>
                   <td>
                     <select
+                      className="table-select"
                       value={edit.managerId}
                       onChange={function (e) { handleFieldChange(u.id, 'managerId', e.target.value); }}
-                      style={{ padding: '6px 8px', fontSize: '13px', borderRadius: '4px', border: '1px solid #d1d5db' }}
                     >
                       <option value="">None</option>
                       {managers.filter(function (m) { return m.id !== u.id; }).map(function (m) {
@@ -140,7 +140,7 @@ function AdminPage() {
                   </td>
                   <td>
                     <button
-                      className="btn btn-small btn-primary"
+                      className="btn btn-sm btn-primary"
                       disabled={savingId === u.id}
                       onClick={function () { handleSave(u.id); }}
                     >

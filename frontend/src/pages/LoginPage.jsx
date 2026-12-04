@@ -18,7 +18,7 @@ function LoginPage() {
 
     login(email, password)
       .then(function () {
-        navigate('/');
+        navigate('/app/dashboard');
       })
       .catch(function (err) {
         var message = err.response && err.response.data && err.response.data.message
@@ -33,8 +33,9 @@ function LoginPage() {
 
   return (
     <div className="auth-page">
-      <div className="auth-card">
-        <h2>Login to Kharcha</h2>
+      <div className="auth-brand">Kharcha</div>
+      <div className="auth-panel">
+        <h2>Login</h2>
         {error && <div className="alert alert-error">{error}</div>}
         <form onSubmit={handleSubmit}>
           <div className="form-group">
@@ -63,7 +64,7 @@ function LoginPage() {
             {submitting ? 'Logging in...' : 'Login'}
           </button>
         </form>
-        <p className="auth-link">
+        <p className="auth-footer">
           Don't have an account? <Link to="/register">Register here</Link>
         </p>
       </div>

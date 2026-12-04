@@ -39,7 +39,8 @@ function RegisterPage() {
 
   return (
     <div className="auth-page">
-      <div className="auth-card">
+      <div className="auth-brand">Kharcha</div>
+      <div className="auth-panel">
         <h2>Create Account</h2>
         {error && <div className="alert alert-error">{error}</div>}
         {success && <div className="alert alert-success">{success}</div>}
@@ -82,7 +83,7 @@ function RegisterPage() {
             {submitting ? 'Creating account...' : 'Register'}
           </button>
         </form>
-        <p className="auth-link">
+        <p className="auth-footer">
           Already have an account? <Link to="/login">Login here</Link>
         </p>
       </div>

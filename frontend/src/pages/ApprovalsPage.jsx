@@ -97,18 +97,18 @@ function ApprovalsPage() {
   }
 
   if (loading) {
-    return <div className="loading">Loading pending approvals...</div>;
+    return <div className="loading-state">Loading pending approvals...</div>;
   }
 
   return (
-    <div className="page">
+    <div className="panel">
       <h2>Pending Approvals</h2>
 
       {error && <div className="alert alert-error">{error}</div>}
       {actionError && <div className="alert alert-error">{actionError}</div>}
 
       {expenses.length === 0 ? (
-        <div className="loading">No pending expenses to review 🎉</div>
+        <div className="empty-state">No pending expenses to review.</div>
       ) : (
         <div className="table-wrapper">
           <table>
@@ -117,7 +117,7 @@ function ApprovalsPage() {
                 <th>Date</th>
                 <th>Employee</th>
                 <th>Category</th>
-                <th>Amount</th>
+                <th className="text-right">Amount</th>
                 <th>Description</th>
                 <th>Actions</th>
               </tr>
@@ -129,43 +129,43 @@ function ApprovalsPage() {
                     <td>{formatDate(exp.created_at)}</td>
                     <td>{exp.employee_name}</td>
                     <td>{exp.category_name}</td>
-                    <td>{formatRupees(exp.amount_paise)}</td>
+                    <td className="amount">{formatRupees(exp.amount_paise)}</td>
                     <td>{exp.description || '-'}</td>
                     <td>
                       {rejectingId === exp.id ? (
-                        <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                        <div className="table-actions">
                           <input
                             type="text"
+                            className="reject-input"
                             placeholder="Rejection reason..."
                             value={rejectComment}
                             onChange={function (e) { setRejectComment(e.target.value); }}
-                            style={{ padding: '4px 8px', fontSize: '13px', width: '160px' }}
                           />
                           <button
-                            className="btn btn-small btn-danger"
+                            className="btn btn-sm btn-danger"
                             disabled={processing === exp.id}
                             onClick={function () { handleRejectSubmit(exp.id); }}
                           >
                             Confirm
                           </button>
                           <button
-                            className="btn btn-small btn-logout"
+                            className="btn btn-sm btn-secondary"
                             onClick={handleRejectCancel}
                           >
                             Cancel
                           </button>
                         </div>
                       ) : (
-                        <div style={{ display: 'flex', gap: '6px' }}>
+                        <div className="table-actions">
                           <button
-                            className="btn btn-small btn-success"
+                            className="btn btn-sm btn-approve"
                             disabled={processing === exp.id}
                             onClick={function () { handleApprove(exp.id); }}
                           >
                             {processing === exp.id ? '...' : 'Approve'}
                           </button>
                           <button
-                            className="btn btn-small btn-danger"
+                            className="btn btn-sm btn-danger"
                             disabled={processing === exp.id}
                             onClick={function () { handleRejectClick(exp.id); }}
                           >

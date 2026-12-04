@@ -105,7 +105,7 @@ function AddExpensePage() {
       }
 
       setIdempotencyKey(generateKey());
-      navigate('/');
+      navigate('/app/dashboard');
     } catch (err) {
       var message = err.response && err.response.data && err.response.data.message
         ? err.response.data.message
@@ -118,12 +118,12 @@ function AddExpensePage() {
   }
 
   return (
-    <div className="page">
+    <div className="panel">
       <h2>Add New Expense</h2>
 
       {error && <div className="alert alert-error">{error}</div>}
 
-      <form onSubmit={handleSubmit} style={{ maxWidth: '500px' }}>
+      <form onSubmit={handleSubmit} className="form-narrow">
         <div className="form-group">
           <label htmlFor="category">Category</label>
           <select
@@ -174,11 +174,11 @@ function AddExpensePage() {
           />
         </div>
 
-        <div style={{ display: 'flex', gap: '12px' }}>
+        <div className="form-actions">
           <button type="submit" className="btn btn-primary" disabled={submitting}>
             {submitting ? (statusText || 'Submitting...') : 'Submit Expense'}
           </button>
-          <button type="button" className="btn btn-logout" onClick={function () { navigate('/'); }}>
+          <button type="button" className="btn btn-secondary" onClick={function () { navigate('/app/dashboard'); }}>
             Cancel
           </button>
         </div>

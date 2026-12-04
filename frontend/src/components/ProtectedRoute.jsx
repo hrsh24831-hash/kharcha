@@ -5,7 +5,7 @@ function ProtectedRoute({ children, allowedRoles }) {
   var { user, loading } = useAuth();
 
   if (loading) {
-    return <div className="loading">Loading...</div>;
+    return <div className="loading-state">Loading...</div>;
   }
 
   if (!user) {
@@ -13,9 +13,11 @@ function ProtectedRoute({ children, allowedRoles }) {
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <div className="error-page">
-      <h2>403 - Access Denied</h2>
-      <p>You do not have permission to view this page.</p>
+    return <div className="panel">
+      <div className="alert alert-error">
+        <h2>403 - Access Denied</h2>
+        <p>You do not have permission to view this page.</p>
+      </div>
     </div>;
   }
 

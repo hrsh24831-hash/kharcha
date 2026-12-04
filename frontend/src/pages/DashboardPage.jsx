@@ -88,10 +88,10 @@ function DashboardPage() {
   }
 
   function getStatusClass(expenseStatus) {
-    if (expenseStatus === 'PENDING') return 'status-pending';
-    if (expenseStatus === 'APPROVED') return 'status-approved';
-    if (expenseStatus === 'REJECTED') return 'status-rejected';
-    return '';
+    if (expenseStatus === 'PENDING') return 'tag tag-pending';
+    if (expenseStatus === 'APPROVED') return 'tag tag-approved';
+    if (expenseStatus === 'REJECTED') return 'tag tag-rejected';
+    return 'tag';
   }
 
   function formatDate(dateString) {
@@ -103,16 +103,16 @@ function DashboardPage() {
   }
 
   return (
-    <div className="page">
+    <div className="panel">
       <div className="page-header">
         <h2>My Expenses</h2>
-        <Link to="/expenses/new" className="btn">+ Add Expense</Link>
+        <Link to="/app/expenses/new" className="btn btn-primary">+ Add Expense</Link>
       </div>
 
       <form onSubmit={handleFilter} className="filters">
         <div className="form-group">
-          <label>Status</label>
-          <select value={status} onChange={function (e) { setStatus(e.target.value); }}>
+          <label htmlFor="filter-status">Status</label>
+          <select id="filter-status" value={status} onChange={function (e) { setStatus(e.target.value); }}>
             <option value="">All</option>
             <option value="PENDING">Pending</option>
             <option value="APPROVED">Approved</option>
@@ -120,8 +120,8 @@ function DashboardPage() {
           </select>
         </div>
         <div className="form-group">
-          <label>Category</label>
-          <select value={categoryId} onChange={function (e) { setCategoryId(e.target.value); }}>
+          <label htmlFor="filter-category">Category</label>
+          <select id="filter-category" value={categoryId} onChange={function (e) { setCategoryId(e.target.value); }}>
             <option value="">All</option>
             {categories.map(function (cat) {
               return <option key={cat.id} value={cat.id}>{cat.name}</option>;
@@ -129,25 +129,25 @@ function DashboardPage() {
           </select>
         </div>
         <div className="form-group">
-          <label>From</label>
-          <input type="date" value={fromDate} onChange={function (e) { setFromDate(e.target.value); }} />
+          <label htmlFor="filter-from">From</label>
+          <input id="filter-from" type="date" value={fromDate} onChange={function (e) { setFromDate(e.target.value); }} />
         </div>
         <div className="form-group">
-          <label>To</label>
-          <input type="date" value={toDate} onChange={function (e) { setToDate(e.target.value); }} />
+          <label htmlFor="filter-to">To</label>
+          <input id="filter-to" type="date" value={toDate} onChange={function (e) { setToDate(e.target.value); }} />
         </div>
-        <div className="filter-buttons">
-          <button type="submit" className="btn">Filter</button>
+        <div className="filter-actions">
+          <button type="submit" className="btn btn-primary">Filter</button>
           <button type="button" className="btn btn-secondary" onClick={handleClearFilters}>Clear</button>
         </div>
       </form>
 
-      {error && <div className="error-text">{error}</div>}
+      {error && <div className="alert alert-error">{error}</div>}
 
       {loading ? (
-        <div className="loading">Loading expenses...</div>
+        <div className="loading-state">Loading expenses...</div>
       ) : expenses.length === 0 ? (
-        <div className="loading">No expenses found. Add your first expense!</div>
+        <div className="empty-state">No expenses found. Add your first expense!</div>
       ) : (
         <>
           <div className="table-wrapper">
@@ -169,9 +169,9 @@ function DashboardPage() {
                       <td>{formatDate(exp.created_at)}</td>
                       <td>{exp.description || '-'}</td>
                       <td>{exp.category_name}</td>
-                      <td className="text-right">{formatRupees(exp.amount_paise)}</td>
+                      <td className="amount">{formatRupees(exp.amount_paise)}</td>
                       <td><span className={getStatusClass(exp.status)}>{exp.status}</span></td>
-                      <td><Link to={'/expenses/' + exp.id} className="link-action">View</Link></td>
+                      <td><Link to={'/app/expenses/' + exp.id}>View</Link></td>
                     </tr>
                   );
                 })}
@@ -181,7 +181,7 @@ function DashboardPage() {
 
           <div className="pagination">
             <button
-              className="btn btn-secondary"
+              className="btn btn-secondary btn-sm"
               disabled={pagination.currentPage <= 1}
               onClick={function () { setPage(page - 1); }}
             >
@@ -189,7 +189,7 @@ function DashboardPage() {
             </button>
             <span>Page {pagination.currentPage} of {pagination.totalPages} ({pagination.totalItems} total)</span>
             <button
-              className="btn btn-secondary"
+              className="btn btn-secondary btn-sm"
               disabled={pagination.currentPage >= pagination.totalPages}
               onClick={function () { setPage(page + 1); }}
             >

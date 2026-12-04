@@ -55,11 +55,11 @@ function ExpenseDetailPage() {
       });
   }
 
-  function getBadgeClass(status) {
-    if (status === 'PENDING') return 'badge badge-pending';
-    if (status === 'APPROVED') return 'badge badge-approved';
-    if (status === 'REJECTED') return 'badge badge-rejected';
-    return 'badge';
+  function getStatusClass(status) {
+    if (status === 'PENDING') return 'tag tag-pending';
+    if (status === 'APPROVED') return 'tag tag-approved';
+    if (status === 'REJECTED') return 'tag tag-rejected';
+    return 'tag';
   }
 
   function formatDate(dateString) {
@@ -73,14 +73,14 @@ function ExpenseDetailPage() {
   }
 
   if (loading) {
-    return <div className="loading">Loading expense...</div>;
+    return <div className="loading-state">Loading expense...</div>;
   }
 
   if (error) {
     return (
-      <div className="page">
+      <div className="panel">
         <div className="alert alert-error">{error}</div>
-        <button className="btn btn-primary" onClick={function () { navigate('/'); }}>Back to Dashboard</button>
+        <button className="btn btn-primary" onClick={function () { navigate('/app/dashboard'); }}>Back to Dashboard</button>
       </div>
     );
   }
@@ -88,62 +88,62 @@ function ExpenseDetailPage() {
   if (!expense) return null;
 
   return (
-    <div className="page">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h2 style={{ margin: 0 }}>Expense #{expense.id}</h2>
-        <button className="btn btn-logout" onClick={function () { navigate('/'); }}>← Back</button>
+    <div className="panel">
+      <div className="page-header">
+        <h2>Expense #{expense.id}</h2>
+        <button className="btn btn-secondary" onClick={function () { navigate('/app/dashboard'); }}>Back to Dashboard</button>
       </div>
 
       <div className="detail-grid">
-        <div className="detail-item">
-          <div className="label">Amount</div>
-          <div className="value" style={{ fontSize: '24px', fontWeight: '700' }}>
+        <div>
+          <div className="detail-label">Amount</div>
+          <div className="detail-value detail-amount">
             {formatRupees(expense.amount_paise)}
           </div>
         </div>
-        <div className="detail-item">
-          <div className="label">Status</div>
-          <div className="value"><span className={getBadgeClass(expense.status)}>{expense.status}</span></div>
+        <div>
+          <div className="detail-label">Status</div>
+          <div className="detail-value"><span className={getStatusClass(expense.status)}>{expense.status}</span></div>
         </div>
-        <div className="detail-item">
-          <div className="label">Category</div>
-          <div className="value">{expense.category_name}</div>
+        <div>
+          <div className="detail-label">Category</div>
+          <div className="detail-value">{expense.category_name}</div>
         </div>
-        <div className="detail-item">
-          <div className="label">Created By</div>
-          <div className="value">{expense.user_name}</div>
+        <div>
+          <div className="detail-label">Created By</div>
+          <div className="detail-value">{expense.user_name}</div>
         </div>
-        <div className="detail-item">
-          <div className="label">Description</div>
-          <div className="value">{expense.description || '-'}</div>
+        <div>
+          <div className="detail-label">Description</div>
+          <div className="detail-value">{expense.description || '-'}</div>
         </div>
-        <div className="detail-item">
-          <div className="label">Created At</div>
-          <div className="value">{formatDate(expense.created_at)}</div>
+        <div>
+          <div className="detail-label">Created At</div>
+          <div className="detail-value">{formatDate(expense.created_at)}</div>
         </div>
         {expense.review_comment && (
-          <div className="detail-item">
-            <div className="label">Review Comment</div>
-            <div className="value">{expense.review_comment}</div>
+          <div>
+            <div className="detail-label">Review Comment</div>
+            <div className="detail-value">{expense.review_comment}</div>
           </div>
         )}
-        <div className="detail-item">
-          <div className="label">Last Updated</div>
-          <div className="value">{formatDate(expense.updated_at)}</div>
+        <div>
+          <div className="detail-label">Last Updated</div>
+          <div className="detail-value">{formatDate(expense.updated_at)}</div>
         </div>
       </div>
 
       {expense.receipt_path && (
-        <div style={{ marginBottom: '24px' }}>
+        <div className="section-block">
           <button className="btn btn-primary" onClick={handleViewReceipt}>
-            📄 View Receipt
+            View Receipt
           </button>
         </div>
       )}
 
       {auditLogs.length > 0 && (
         <>
-          <h3 style={{ marginBottom: '12px', color: '#1e293b' }}>Audit History</h3>
+          <h3 className="section-heading">Audit History</h3>
           <div className="table-wrapper">
             <table>
               <thead>
@@ -163,8 +163,8 @@ function ExpenseDetailPage() {
                       <td>{formatDate(log.created_at)}</td>
                       <td>{log.action}</td>
                       <td>{log.actor_name}</td>
-                      <td>{log.old_status ? <span className={getBadgeClass(log.old_status)}>{log.old_status}</span> : '-'}</td>
-                      <td>{log.new_status ? <span className={getBadgeClass(log.new_status)}>{log.new_status}</span> : '-'}</td>
+                      <td>{log.old_status ? <span className={getStatusClass(log.old_status)}>{log.old_status}</span> : '-'}</td>
+                      <td>{log.new_status ? <span className={getStatusClass(log.new_status)}>{log.new_status}</span> : '-'}</td>
                       <td>{log.remark || '-'}</td>
                     </tr>
                   );
